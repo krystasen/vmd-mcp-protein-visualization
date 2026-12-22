@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "vmd": {
+      "command": "python",
+      "args": ["-m", "vmd_mcp.server"],
+      "env": {
+        "PYTHONPATH": "C:\\path\\to\\vmd-mcp-protein-visualization",
+        "VMD_MCP_VMD_PATH": "C:\\path\\to\\vmd.exe"
+      }
+    }
+  }
+}

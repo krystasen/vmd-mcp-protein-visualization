@@ -1,0 +1,10 @@
+{
+  "vmd": {
+    "path": "C:\\path\\to\\vmd.exe",
+    "work_dir": ".vmd_mcp",
+    "picture_dir": "./figures",
+    "search_paths": [],
+    "host": "127.0.0.1",
+    "launch_timeout_seconds": 20
+  }
+}
