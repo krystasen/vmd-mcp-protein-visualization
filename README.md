@@ -61,3 +61,10 @@ The Tcl bridge executes Tcl inside VMD and must remain bound to `127.0.0.1`. Do 
 ## License
 
 See [`LICENSE`](LICENSE).
+
+
+## Clean overview rendering
+
+For an unannotated protein overview, the documented workflow now supports a clean style containing only the protein, ligand, and spherical residue markers. It uses VMD/Tachyon ambient occlusion with softened direct lighting, NewCartoon 0.34 96 4.05 0, and a verified 64-bit Tachyon runtime for high-resolution scenes.
+
+The SVG export is Illustrator-compatible SVG 1.1 with an embedded PNG (xlink:href). The molecular render remains an embedded raster image; any optional linework is kept as a separate editable SVG object. If no connection line is requested, the final SVG contains only the embedded image.
