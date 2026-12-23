@@ -216,3 +216,52 @@ SVG 可以把 VMD 渲染作为嵌入图像，同时把标签、引线、裁剪�
 ## 10. 结果表述模板
 
 > The structure was rendered from the specified chain and ligand coordinates using VMD/Tachyon. Selected helices and aromatic side chains are shown for visual context. The arrow denotes the modeled hole-transfer direction between the two highlighted residues; it is not a claim that a single transfer event was directly observed in the trajectory.
+
+
+## 11. 干净的 overview 渲染规范
+
+当目标是“蛋白本体 + ligand + 球形残基”时，默认不添加文字、残基标签、引线、箭头、端点连线或机理注释。球体只表示选定芳香残基的空间位置；它们不是额外原子，也不改变结构拓扑。
+
+推荐的 VMD/Tachyon 设置：
+
+```tcl
+display projection Orthographic
+axes location Off
+color Display Background white
+display ambientocclusion on
+display shadows off
+display aoambient 1.2
+display aodirect 0.05
+mol representation NewCartoon 0.34 96 4.05 0
+```
+
+这里的“柔光”不是把阴影完全抹掉，而是：
+
+- 关闭硬边界的直接光阴影；
+- 保留 ambient occlusion 产生的接触和遮挡层次；
+- 使用较高 AO samples（建议 64 或更高）；
+- 使用多束低强度白色补光，而不是一盏强方向光；
+- 保持所有材质和元素颜色的 RGB 定义不变；
+- 不用二维高斯模糊作为主要修图步骤，避免配体细键、芳环和球体边缘变糊。
+
+NewCartoon 的第二个参数是网格分辨率。高分辨率结构应确认 VMD 读回的是 `NewCartoon 0.34 96 4.05 0`，不能只依赖脚本替换后未验证的文件名。
+
+## 12. 高分辨率 Tachyon 与 SVG 输出
+
+Windows 32-bit Tachyon 在高分辨率、高分辨率 NewCartoon 场景中可能崩溃或产生不完整图像。优先使用已核验的 64-bit Tachyon 运行时；至少检查：
+
+- 渲染进程正常退出；
+- 输出 PNG 的宽高与要求一致；
+- 输出文件大小合理；
+- 白色背景和结构轮廓均存在；
+- 不以“进程启动”代替完成验证。
+
+推荐先由 Tachyon 直接输出 PNG，再封装为 Illustrator 兼容的 SVG 1.1：
+
+- 使用 `xlink:href`，不要只写 SVG2 的 `href`；
+- 将 PNG 以内嵌 base64 形式放入 `<image>`；
+- 若需要后期编辑的线条或标注，将它们作为独立 SVG 对象；
+- 不把嵌入位图误称为完全矢量化分子图；
+- 用 Illustrator 实际重新打开 SVG，确认图像是 embedded、无意外文字或外链。
+
+对于当前的无标注 overview，最终 SVG 只应包含一个嵌入图像对象。若用户取消连接线，不能把旧的线对象留在 SVG 中。
